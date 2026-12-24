@@ -17,6 +17,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 20px;
 }
 
 body {
@@ -26,17 +27,31 @@ body {
   overflow-x: hidden;
 }
 
+#root,
+main {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
 a {
   text-decoration: none;
   color: inherit;
 }
 
+button {
+  font-family: inherit;
+}
+
+/* ===== NAVIGATION ===== */
+
 .navbar {
-  height: 90px;
+  min-height: 90px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 25px;
   background: var(--wine);
   border-bottom: 1px solid #c6a46a38;
   position: relative;
@@ -44,6 +59,7 @@ a {
 }
 
 .logo {
+  flex-shrink: 0;
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
   letter-spacing: 3px;
@@ -63,6 +79,7 @@ a {
 
 nav {
   display: flex;
+  align-items: center;
   gap: 35px;
 }
 
@@ -77,6 +94,7 @@ nav a:hover {
 }
 
 .nav-button {
+  flex-shrink: 0;
   padding: 13px 20px;
   border: 1px solid var(--gold);
   color: var(--gold);
@@ -89,6 +107,8 @@ nav a:hover {
   background: var(--gold);
   color: var(--wine);
 }
+
+/* ===== ACCUEIL ===== */
 
 .hero {
   min-height: 750px;
@@ -167,6 +187,7 @@ nav a:hover {
 .gold-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 25px;
   padding: 17px 24px;
   color: var(--wine);
@@ -175,6 +196,7 @@ nav a:hover {
   letter-spacing: 1px;
   box-shadow: 0 9px 25px #0005;
   transition: transform .35s, box-shadow .35s;
+  cursor: pointer;
 }
 
 .gold-button:hover {
@@ -182,7 +204,7 @@ nav a:hover {
   box-shadow: 0 16px 30px #0007;
 }
 
-/* Objet 3D interactif */
+/* ===== OBJET 3D INTERACTIF ===== */
 
 .hero-object {
   position: absolute;
@@ -324,7 +346,7 @@ nav a:hover {
   pointer-events: none;
 }
 
-/* Motifs marocains */
+/* ===== MOTIFS MAROCAINS ===== */
 
 .ornament {
   position: absolute;
@@ -369,16 +391,18 @@ nav a:hover {
   letter-spacing: 2px;
 }
 
-/* Présentation */
+/* ===== PRÉSENTATION ===== */
 
-.about, .contact {
+.about,
+.contact {
   padding: 120px 20px;
   text-align: center;
   background: var(--ivory);
   color: var(--wine);
 }
 
-.about h2, .contact h2 {
+.about h2,
+.contact h2 {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(38px, 5vw, 60px);
   font-weight: 500;
@@ -398,7 +422,7 @@ nav a:hover {
   line-height: 2;
 }
 
-/* Collections */
+/* ===== COLLECTIONS ===== */
 
 .creations {
   padding: 110px 8%;
@@ -415,11 +439,12 @@ nav a:hover {
 
 .collection-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
 }
 
 .collection-card {
+  min-width: 0;
   text-align: left;
   transition: transform .5s;
   transform-style: preserve-3d;
@@ -467,6 +492,7 @@ nav a:hover {
   font-family: 'Cormorant Garamond', serif;
   font-size: 31px;
   font-weight: 500;
+  text-align: center;
 }
 
 .collection-frame p {
@@ -491,7 +517,45 @@ nav a:hover {
   margin: 8px 0;
 }
 
-/* Contact et pied de page */
+.collection-discover {
+  display: inline-block;
+  background: transparent;
+  border: 0;
+  color: var(--gold);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 12px;
+  padding: 8px 0;
+  transition: .3s;
+}
+
+.collection-discover:hover {
+  letter-spacing: 1px;
+}
+
+/* ===== CATALOGUE ===== */
+
+.catalogue-page {
+  width: 100%;
+  overflow: hidden;
+}
+
+.catalogue-grid {
+  width: 100%;
+}
+
+.catalogue-card {
+  min-width: 0;
+  transition: transform .35s, box-shadow .35s;
+}
+
+.catalogue-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 45px #3510191c !important;
+}
+
+/* ===== CONTACT ET FOOTER ===== */
 
 .contact {
   background: #641f30;
@@ -517,54 +581,7 @@ footer p {
   font-size: 10px;
 }
 
-/* Responsive */
-
-@media (max-width: 850px) {
-  .navbar {
-    height: auto;
-    padding: 20px;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-  }
-
-  nav {
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .hero {
-    min-height: 900px;
-    align-items: flex-start;
-    padding: 70px 8%;
-  }
-
-  .hero-object {
-    top: auto;
-    bottom: 35px;
-    right: 50%;
-    transform: translateX(50%) scale(.75);
-    transform-origin: bottom center;
-  }
-
-  .collection-list {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-bottom {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* LECTEUR MUSICAL BAB EL FARAH */
+/* ===== LECTEUR MUSICAL ===== */
 
 .music-button {
   position: fixed;
@@ -580,7 +597,7 @@ footer p {
   cursor: pointer;
   z-index: 9999;
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .music-button:hover {
@@ -596,27 +613,12 @@ footer p {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(198, 164, 106, 0.5);
   }
-
   50% {
     box-shadow: 0 0 0 12px rgba(198, 164, 106, 0);
   }
 }
 
 /* ===== DEMONSTRATION INVITATION ===== */
-
-.collection-discover {
-  background: transparent;
-  border: 0;
-  color: #c6a46a;
-  font: inherit;
-  cursor: pointer;
-  margin-top: 12px;
-  transition: 0.3s;
-}
-
-.collection-discover:hover {
-  letter-spacing: 1px;
-}
 
 .demo-overlay {
   position: fixed;
@@ -642,7 +644,7 @@ footer p {
   text-align: center;
   border: 1px solid #c6a46a;
   box-shadow: 0 20px 80px #0008;
-  animation: demoAppear 0.5s ease;
+  animation: demoAppear .5s ease;
 }
 
 @keyframes demoAppear {
@@ -688,13 +690,12 @@ footer p {
   align-items: center;
   justify-content: center;
   gap: 17px;
-  background:
-    radial-gradient(circle at center, #641f30, #351019);
+  background: radial-gradient(circle at center, #641f30, #351019);
   color: #f8f3ea;
   border: 5px double #c6a46a;
   outline: 1px solid #c6a46a;
   outline-offset: 7px;
-  transition: transform 0.8s ease;
+  transition: transform .8s ease;
   transform-style: preserve-3d;
 }
 
@@ -743,7 +744,7 @@ footer p {
   padding: 35px 25px;
   margin-top: 18px;
   border: 1px solid #c6a46a;
-  animation: demoAppear 0.7s ease;
+  animation: demoAppear .7s ease;
 }
 
 .demo-details h3 {
@@ -788,9 +789,359 @@ footer p {
   opacity: .7;
 }
 
+/* ===== TABLETTES ===== */
+
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 15px 4%;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 18px;
+  }
+
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero-object {
+    right: 4%;
+    transform: translateY(-50%) scale(.85);
+  }
+
+  .collection-list {
+    gap: 18px;
+  }
+
+  .collection-art {
+    height: 290px;
+  }
+
+  .collection-frame h3 {
+    font-size: 26px;
+  }
+}
+
+/* ===== TABLETTES ET PETITS ORDINATEURS ===== */
+
+@media (max-width: 850px) {
+  .navbar {
+    min-height: 90px;
+    height: auto;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  nav {
+    gap: 15px 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 900px;
+    align-items: flex-start;
+    padding: 70px 8%;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .hero-description {
+    margin: 25px auto;
+  }
+
+  .hero-object {
+    top: auto;
+    bottom: 20px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) scale(.72);
+    transform-origin: bottom center;
+  }
+
+  .hero-bottom {
+    display: none;
+  }
+
+  .collection-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .creations {
+    padding: 85px 5%;
+  }
+
+  .catalogue-page {
+    padding: 65px 5% !important;
+  }
+}
+
+/* ===== TÉLÉPHONES ===== */
+
 @media (max-width: 600px) {
+  html,
+  body,
+  #root,
+  main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .navbar {
+    width: 100%;
+    min-height: auto;
+    padding: 17px 12px;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .logo small {
+    font-size: 12px;
+  }
+
+  nav {
+    width: 100%;
+    gap: 13px 18px;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .nav-button {
+    display: inline-block;
+    padding: 11px 17px;
+    font-size: 10px;
+  }
+
+  /* Accueil */
+
+  .hero {
+    min-height: 850px;
+    padding: 60px 18px 20px;
+    align-items: flex-start;
+  }
+
+  .hero-content {
+    width: 100%;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9.5vw, 49px);
+    line-height: 1.05;
+  }
+
+  .hero-description {
+    max-width: 330px;
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 22px auto;
+  }
+
+  .gold-button {
+    padding: 15px 18px;
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  /* Objet 3D */
+
+  .hero-object {
+    width: 370px;
+    height: 470px;
+    top: auto;
+    bottom: 5px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) scale(.65);
+    transform-origin: bottom center;
+  }
+
+  .floating-card {
+    inset: 35px 20px;
+  }
+
+  .ring-one {
+    width: 420px;
+    height: 420px;
+  }
+
+  .ring-two {
+    width: 360px;
+    height: 360px;
+  }
+
+  .object-shadow {
+    width: 250px;
+    left: 60px;
+  }
+
+  .ornament {
+    width: 85px;
+    height: 85px;
+  }
+
+  .ornament-inner {
+    inset: 10px;
+    font-size: 13px;
+  }
+
+  .ornament-left {
+    left: -45px;
+  }
+
+  .ornament-right {
+    right: -45px;
+  }
+
+  /* Présentation */
+
+  .about,
+  .contact {
+    padding: 80px 22px;
+  }
+
+  .about h2,
+  .contact h2 {
+    font-size: clamp(32px, 8vw, 43px);
+    line-height: 1.15;
+  }
+
+  .about > p:last-child {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  /* Collections */
+
+  .creations {
+    padding: 75px 20px;
+  }
+
+  .creations h2 {
+    font-size: 39px;
+    margin-bottom: 40px;
+  }
+
+  .collection-list {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .collection-card {
+    width: 100%;
+  }
+
+  .collection-art {
+    height: 300px;
+    padding: 14px;
+  }
+
+  .collection-frame h3 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .collection-info {
+    padding: 18px 5px 25px;
+  }
+
+  .collection-info h3 {
+    font-size: 25px;
+  }
+
+  .collection-discover {
+    font-size: 12px;
+    padding: 10px 0;
+  }
+
+  /* Catalogue */
+
+  .catalogue-page {
+    padding: 45px 18px 70px !important;
+    min-height: 80vh;
+  }
+
+  .catalogue-page > button {
+    margin-bottom: 30px !important;
+    font-size: 12px;
+  }
+
+  .catalogue-page h1 {
+    font-size: 34px !important;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+  }
+
+  .catalogue-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .catalogue-card > div:first-child {
+    min-height: 250px !important;
+  }
+
+  /* Contact et footer */
+
+  .contact h2 {
+    font-size: 36px;
+  }
+
+  footer {
+    padding: 35px 15px;
+  }
+
+  footer p {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+
+  /* Musique */
+
+  .music-button {
+    width: 49px;
+    height: 49px;
+    right: 15px;
+    bottom: 15px;
+    font-size: 22px;
+  }
+
+  /* Démonstration */
+
+  .demo-overlay {
+    padding: 12px;
+  }
+
   .demo-window {
-    padding: 35px 18px;
+    width: 100%;
+    padding: 35px 15px;
   }
 
   .demo-window h2 {
@@ -798,11 +1149,75 @@ footer p {
   }
 
   .demo-cover {
-    min-height: 370px;
-    padding: 30px 15px;
+    min-height: 350px;
+    padding: 25px 12px;
   }
 
   .demo-cover h3 {
-    font-size: 26px;
+    font-size: 25px;
+  }
+
+  .demo-details {
+    padding: 25px 15px;
+  }
+}
+
+/* ===== PETITS TÉLÉPHONES ===== */
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 800px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .hero-object {
+    transform: translateX(-50%) scale(.58);
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .collection-art {
+    height: 270px;
+  }
+
+  .creations h2 {
+    font-size: 34px;
+  }
+
+  .catalogue-page {
+    padding-left: 13px !important;
+    padding-right: 13px !important;
+  }
+}
+
+/* ===== ACCESSIBILITÉ ===== */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
