@@ -7,109 +7,59 @@ const INSTAGRAM_MESSAGES = "https://www.instagram.com/direct/inbox/";
 const creations = [
   {
     number: "01",
-    title: "Collection Florale",
-    type: "Romantique & florale",
-    description: "Des créations délicates, fleuries et romantiques.",
+    title: "Collection Héritage",
+    type: "Tradition marocaine",
+    description: "L'élégance de nos traditions, la magie de votre union.",
     models: [
       {
-        number: "01",
-        title: "Lina & Adam",
-        type: "Invitation florale",
-        description: "Une invitation romantique et élégante.",
-        url: "https://babelfarah.github.io/LinaetAdam/",
-        available: true,
-      },
-      {
-        number: "02",
-        title: "Éclosion d'amour",
-        type: "Modèle floral",
-        description: "Une création délicate aux fleurs pastel.",
+        number: "BF001",
+        title: "Palais Royal",
+        type: "Invitation traditionnelle",
+        description: "Une création inspirée des palais marocains.",
         available: false,
       },
       {
-        number: "03",
-        title: "Jardin romantique",
-        type: "Modèle floral",
-        description: "Un univers inspiré des jardins fleuris.",
+        number: "BF002",
+        title: "Mille et une nuits",
+        type: "Invitation traditionnelle",
+        description: "Des détails orientaux pour votre grand jour.",
         available: false,
       },
       {
-        number: "04",
-        title: "Rose éternelle",
-        type: "Modèle floral",
-        description: "Une invitation douce et raffinée.",
+        number: "BF003",
+        title: "Riad d'amour",
+        type: "Invitation traditionnelle",
+        description: "Une ambiance marocaine raffinée.",
         available: false,
       },
     ],
   },
   {
     number: "02",
-    title: "Collection Marocaine",
-    type: "Tradition & élégance",
-    description: "L'art marocain au cœur de vos célébrations.",
+    title: "Collection Élégance",
+    type: "Moderne & minimaliste",
+    description: "Une touche de modernité pour une histoire éternelle.",
     models: [
       {
-        number: "01",
-        title: "Palais Royal",
-        type: "Modèle marocain",
-        description: "Un univers inspiré des palais marocains.",
-        available: false,
+        number: "BF004",
+        title: "Lina & Adam",
+        type: "Invitation digitale",
+        description: "Découvrez cette invitation en ligne.",
+        url: "https://babelfarah.github.io/LinaetAdam/",
+        available: true,
       },
       {
-        number: "02",
-        title: "Mille et une nuits",
-        type: "Modèle marocain",
-        description: "Une invitation aux détails orientaux.",
-        available: false,
-      },
-      {
-        number: "03",
-        title: "Riad d'amour",
-        type: "Modèle marocain",
-        description: "Une ambiance traditionnelle et chaleureuse.",
-        available: false,
-      },
-      {
-        number: "04",
-        title: "Zellige Prestige",
-        type: "Modèle marocain",
-        description: "L'élégance des motifs marocains.",
-        available: false,
-      },
-    ],
-  },
-  {
-    number: "03",
-    title: "Collection Moderne",
-    type: "Contemporaine & minimaliste",
-    description: "Des invitations modernes aux lignes épurées.",
-    models: [
-      {
-        number: "01",
-        title: "Modern Love",
-        type: "Modèle contemporain",
-        description: "Une invitation moderne et minimaliste.",
-        available: false,
-      },
-      {
-        number: "02",
+        number: "BF005",
         title: "Pure Élégance",
-        type: "Modèle contemporain",
+        type: "Invitation moderne",
         description: "La beauté de la simplicité.",
         available: false,
       },
       {
-        number: "03",
+        number: "BF006",
         title: "Golden Moment",
-        type: "Modèle contemporain",
+        type: "Invitation moderne",
         description: "Une touche dorée et contemporaine.",
-        available: false,
-      },
-      {
-        number: "04",
-        title: "Minimal Romance",
-        type: "Modèle contemporain",
-        description: "Un design doux et épuré.",
         available: false,
       },
     ],
@@ -384,6 +334,7 @@ function CataloguePage({ collection, onBack }) {
 export default function App() {
   const [active, setActive] = useState(0);
   const [selectedCollection, setSelectedCollection] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -440,15 +391,28 @@ export default function App() {
           <small>باب الفرح</small>
         </a>
 
-        <nav>
-          <a href="#home" onClick={closeCollection}>Accueil</a>
-          <a href="#about" onClick={closeCollection}>Notre univers</a>
-          <a href="#creations" onClick={closeCollection}>Créations</a>
-          <a href="#contact" onClick={closeCollection}>Contact</a>
+        <button
+          type="button"
+          className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
+          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav id="main-navigation" className={menuOpen ? "nav-open" : ""}>
+          <a href="#home" onClick={() => { closeCollection(); setMenuOpen(false); }}>Accueil</a>
+          <a href="#about" onClick={() => { closeCollection(); setMenuOpen(false); }}>Notre univers</a>
+          <a href="#creations" onClick={() => { closeCollection(); setMenuOpen(false); }}>Collections</a>
+          <a href="#contact" onClick={() => { closeCollection(); setMenuOpen(false); }}>Contact</a>
         </nav>
 
         <a
-          className="nav-button"
+          className="nav-button nav-cta"
           href={INSTAGRAM_MESSAGES}
           target="_blank"
           rel="noreferrer"
