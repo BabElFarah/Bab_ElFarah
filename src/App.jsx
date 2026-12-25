@@ -416,7 +416,6 @@ export default function App() {
           href={INSTAGRAM_MESSAGES}
           target="_blank"
           rel="noreferrer"
-          className="nav-button nav-cta"
         >
           Créer mon invitation
         </a>
